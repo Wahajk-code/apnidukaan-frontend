@@ -1,0 +1,9 @@
+{
+  "/(public)/page": "app/(public)/page.js",
+  "/(public)/categories/[slug]/page": "app/(public)/categories/[slug]/page.js",
+  "/(public)/stores/[storeSlug]/page": "app/(public)/stores/[storeSlug]/page.js",
+  "/(seller)/seller/dashboard/page": "app/(seller)/seller/dashboard/page.js",
+  "/(auth)/register/page": "app/(auth)/register/page.js",
+  "/(public)/cart/page": "app/(public)/cart/page.js",
+  "/(public)/checkout/page": "app/(public)/checkout/page.js"
+}

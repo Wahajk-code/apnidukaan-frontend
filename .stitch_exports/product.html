@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary": "#ffeff2",
+              "primary-container": "#9396ff",
+              "on-surface": "#302950",
+              "on-secondary-fixed": "#00394d",
+              "secondary-container": "#97daff",
+              "surface-variant": "#e1d8ff",
+              "on-secondary-container": "#004d68",
+              "primary-dim": "#3837cb",
+              "on-background": "#302950",
+              "surface-container-highest": "#e1d8ff",
+              "tertiary-dim": "#902558",
+              "tertiary-fixed-dim": "#f879ad",
+              "surface-bright": "#faf4ff",
+              "on-error-container": "#510017",
+              "surface-tint": "#4546d7",
+              "surface-container-low": "#f4eeff",
+              "on-error": "#ffefef",
+              "on-primary-container": "#0b0081",
+              "inverse-primary": "#8083ff",
+              "primary-fixed": "#9396ff",
+              "outline": "#79719d",
+              "secondary-fixed-dim": "#6bcfff",
+              "surface-container-high": "#e6deff",
+              "surface-container-lowest": "#ffffff",
+              "background": "#faf4ff",
+              "surface-container": "#ece4ff",
+              "primary": "#4546d7",
+              "error-dim": "#a70138",
+              "secondary-fixed": "#97daff",
+              "on-secondary-fixed-variant": "#005775",
+              "inverse-surface": "#0f072e",
+              "error-container": "#f74b6d",
+              "on-surface-variant": "#5e5680",
+              "outline-variant": "#b1a7d6",
+              "on-primary-fixed-variant": "#0f009c",
+              "tertiary-container": "#ff8cba",
+              "on-secondary": "#e6f5ff",
+              "on-primary": "#f4f1ff",
+              "tertiary-fixed": "#ff8cba",
+              "secondary-dim": "#005673",
+              "on-primary-fixed": "#000000",
+              "primary-fixed-dim": "#8486ff",
+              "on-tertiary-container": "#640038",
+              "error": "#b41340",
+              "on-tertiary-fixed-variant": "#720741",
+              "inverse-on-surface": "#a097c5",
+              "tertiary": "#9f3164",
+              "on-tertiary-fixed": "#37001c",
+              "secondary": "#006384",
+              "surface": "#faf4ff",
+              "surface-dim": "#d8ceff"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #faf4ff;
+            color: #302950;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar (Contextual Suppression: Transparent Overlay) -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 h-16 pointer-events-none">
+<button class="pointer-events-auto h-12 w-12 flex items-center justify-center bg-surface-bright/80 backdrop-blur-xl rounded-full shadow-[0_12px_32px_-4px_rgba(48,41,80,0.06)] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<button class="pointer-events-auto h-12 w-12 flex items-center justify-center bg-surface-bright/80 backdrop-blur-xl rounded-full shadow-[0_12px_32px_-4px_rgba(48,41,80,0.06)] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface">favorite</span>
+</button>
+</header>
+<main class="pb-32">
+<!-- Hero Product Image -->
+<section class="relative w-full aspect-square md:aspect-video overflow-hidden">
+<img alt="Premium noise cancelling headphones" class="w-full h-full object-cover" data-alt="Modern sleek matte blue headphones resting on a minimalist marble surface with soft natural side lighting and lavender accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUbdwqCCw8nUwQyEYcM49nxichS4DXYqbPkHHkK2cRfXApn18mKeQbSrVTbGVTJcgrECTlojPp9_qLAG6Ii7jJ8IhGYxh9dI5p4Kr0LExX-2DRDFMww0yiyaWWmXrlOOVwsHCgIDRe0_H_q74-T-ssCbdmipdr0-CY06-RnpdTtq0r7udTtye-ieC1KQnaOKSC9CzokiGBdZzap8ik5260Ki-n9yIyyJF85T38Uh7Dr768i6RKubh-CpWJfELDh_oShUVj_R36_az8"/>
+<div class="absolute bottom-6 right-6 flex gap-2">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+<div class="w-2 h-2 rounded-full bg-white/40"></div>
+<div class="w-2 h-2 rounded-full bg-white/40"></div>
+</div>
+</section>
+<!-- Product Content Shell -->
+<section class="px-6 -mt-8 relative z-10">
+<div class="bg-surface-container-lowest rounded-t-[32px] p-8 shadow-[0_-12px_48px_-12px_rgba(48,41,80,0.08)]">
+<!-- Category Badge -->
+<div class="inline-flex items-center px-3 py-1 bg-surface-container text-primary font-headline font-bold text-xs uppercase tracking-widest rounded-full mb-4">
+                    Electronics
+                </div>
+<!-- Title and Price -->
+<div class="flex flex-col gap-2 mb-8">
+<h1 class="font-headline text-3xl font-extrabold tracking-tight text-on-surface leading-tight">
+                        Sony WH-1000XM4 Noise Canceling
+                    </h1>
+<div class="flex items-center justify-between">
+<span class="font-headline text-2xl font-bold text-primary">PKR 45,000</span>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-headline font-bold text-sm">4.9 (124 reviews)</span>
+</div>
+</div>
+</div>
+<!-- Quantity Selector -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-2xl mb-8">
+<span class="font-headline font-bold text-on-surface-variant">Quantity</span>
+<div class="flex items-center gap-6 bg-surface-container-lowest p-1 rounded-xl shadow-sm">
+<button class="w-10 h-10 flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors rounded-lg">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span class="font-headline font-bold text-lg">1</span>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors rounded-lg">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Description -->
+<div class="mb-10">
+<h3 class="font-headline text-lg font-bold text-on-surface mb-3">Product Description</h3>
+<p class="text-on-surface-variant leading-relaxed font-body">
+                        Industry-leading noise canceling with Dual Noise Sensor technology. Next-level music with Edge-AI, co-developed with Sony Music Entertainment Japan. Up to 30-hour battery life with quick charging. 
+                    </p>
+<button class="mt-4 text-primary font-headline font-bold text-sm flex items-center gap-1">
+                        Read More <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+</button>
+</div>
+<!-- Seller Card -->
+<div class="bg-surface-container-low p-6 rounded-2xl flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Seller profile" class="w-14 h-14 rounded-xl object-cover" data-alt="Professional portrait of a young man smiling in a creative office setting, soft natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPdePPcWtZ0lWN4hnIrNrB0rleZllxO3NmlGma9CHquFx8q-EdCOSGQbfWgPZlV99eX6-jeR-zcutABB1M6LargQFUNfaUlkxeHYcuD6EXhF8VZRy1gKa0QQBTPnbjCq1KHXKQ0Ydb7gWZo-sFzxdAJBHQ6l4bsUlIYiW54TSpBN7XtDRUbNp2yU7LlW6boskRNBJUlieCysl-BIehwy4Mr_a7JUognMw2IDY5uUosL1zIKpjxoH5wYRbPqdQsDLYjjcUvlKd_Igu0"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-secondary flex items-center justify-center rounded-full border-2 border-surface-container-low">
+<span class="material-symbols-outlined text-[10px] text-white" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface">Apnidukaan</h4>
+<p class="text-xs text-on-surface-variant">Top Rated Seller • 2h response</p>
+</div>
+</div>
+<button class="p-3 bg-surface-container-lowest text-primary rounded-xl shadow-sm hover:bg-white transition-colors">
+<span class="material-symbols-outlined">storefront</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Bottom CTA -->
+<footer class="fixed bottom-0 left-0 right-0 p-6 bg-surface-bright/80 backdrop-blur-2xl z-50">
+<div class="max-w-md mx-auto flex gap-4">
+<button class="flex-1 h-16 bg-gradient-to-br from-primary to-primary-container text-white font-headline font-extrabold text-lg rounded-full flex items-center justify-center gap-3 shadow-[0_12px_32px_-4px_rgba(69,70,215,0.3)] active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+                Add to Cart
+            </button>
+<button class="w-16 h-16 bg-surface-container-highest text-primary rounded-full flex items-center justify-center active:scale-95 transition-all">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</footer>
+</body></html>

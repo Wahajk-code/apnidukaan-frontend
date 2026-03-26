@@ -1,0 +1,26 @@
+:root {
+  --font-display: "Plus Jakarta Sans";
+  --font-body: "Inter";
+  --surface: #faf4ff;
+  --surface-low: #f4eeff;
+  --surface-card: #ffffff;
+  --surface-strong: #e6deff;
+  --ink: #302950;
+  --ink-soft: #5e5680;
+  --primary: #4546d7;
+  --primary-soft: #9396ff;
+  --secondary: #006384;
+  --tertiary: #9f3164;
+  --success: #15803d;
+  --warning: #d97706;
+  --destructive: #b41340;
+  --outline: rgba(121, 113, 157, 0.2);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
+  --shadow-ambient: 0 12px 32px -4px rgba(48, 41, 80, 0.06);
+  --shadow-card: 0 20px 48px -24px rgba(69, 70, 215, 0.22);
+  --transition-base: 180ms ease;
+  --max-width: 1180px;
+}
