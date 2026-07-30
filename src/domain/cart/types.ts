@@ -12,9 +12,18 @@ export interface Cart {
   totalItems: number;
 }
 
-export interface CheckoutPayload {
-  name: string;
+export interface CheckoutAddress {
+  fullName: string;
   phone: string;
-  campusLocation: string;
-  paymentMethod: "cod" | "bank-transfer" | "easypaisa" | "jazzcash";
+  email?: string;
+  addressLine: string;
+  city?: string;
+}
+
+export interface CheckoutPayload {
+  storeId: string;
+  items: { productId: string; qty: number }[];
+  address: CheckoutAddress;
+  paymentMethod: "cod" | "bank_transfer";
+  paymentProofUrl?: string;
 }

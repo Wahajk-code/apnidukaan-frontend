@@ -8,28 +8,28 @@ import { APP_ROUTES } from "@/config/routes";
 import { useAuth } from "@/hooks/use-auth";
 
 export const AuthGuard = ({ children }: { children: React.ReactNode }) => {
-  const { session } = useAuth();
+  const { session, isLoading } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
 
   useEffect(() => {
-    if (!session.isAuthenticated) {
+    if (!isLoading && !session.isAuthenticated) {
       router.replace(`${APP_ROUTES.login}?next=${pathname}`);
     }
-  }, [pathname, router, session.isAuthenticated]);
+  }, [isLoading, pathname, router, session.isAuthenticated]);
 
   return <>{children}</>;
 };
 
 export const GuestOnlyGuard = ({ children }: { children: React.ReactNode }) => {
-  const { session } = useAuth();
+  const { session, isLoading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (session.isAuthenticated) {
+    if (!isLoading && session.isAuthenticated) {
       router.replace(APP_ROUTES.postAuthHomeByRole[session.role]);
     }
-  }, [router, session.isAuthenticated, session.role]);
+  }, [isLoading, router, session.isAuthenticated, session.role]);
 
   return <>{children}</>;
 };
@@ -41,14 +41,14 @@ export const RoleGuard = ({
   roles: Role[];
   children: React.ReactNode;
 }) => {
-  const { session } = useAuth();
+  const { session, isLoading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!roles.includes(session.role)) {
+    if (!isLoading && !roles.includes(session.role)) {
       router.replace(APP_ROUTES.unauthorized);
     }
-  }, [roles, router, session.role]);
+  }, [isLoading, roles, router, session.role]);
 
   return <>{children}</>;
 };

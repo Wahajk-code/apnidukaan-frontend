@@ -17,7 +17,6 @@ export interface Session {
 export interface LoginPayload {
   email: string;
   password: string;
-  role?: Exclude<Role, "guest">;
 }
 
 export interface RegisterPayload {

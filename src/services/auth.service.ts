@@ -1,48 +1,79 @@
 import type { LoginPayload, RegisterPayload, Session } from "@/domain/auth/types";
-import { users } from "@/mocks/data/users";
-import { withMockLatency } from "@/lib/api/mock-server";
+import type { Role } from "@/domain/common/types";
+import { apiFetch } from "@/lib/api/http";
+import { guestSession } from "@/lib/auth/session";
+import { tokenStore } from "@/lib/api/token-store";
 
-const toSession = (userId: string): Session => {
-  const user = users.find((item) => item.id === userId) ?? users[0];
+interface MeResponse {
+  id: string;
+  email: string;
+  name: string;
+  roles: Exclude<Role, "guest">[];
+}
+
+interface AccessTokenResponse {
+  accessToken: string;
+}
+
+const pickPrimaryRole = (roles: Exclude<Role, "guest">[]): Role => {
+  if (roles.includes("admin")) return "admin";
+  if (roles.includes("seller")) return "seller";
+  if (roles.includes("buyer")) return "buyer";
+  return "guest";
+};
+
+const toSession = (me: MeResponse): Session => {
+  const role = pickPrimaryRole(me.roles);
   return {
-    user: {
-      id: user.id,
-      email: user.email,
-      name: user.name,
-      role: user.role
-    },
-    role: user.role,
+    user: { id: me.id, name: me.name, email: me.email, role },
+    role,
     isAuthenticated: true
   };
 };
 
-export const authService = {
-  login: (payload: LoginPayload) =>
-    withMockLatency(() => {
-      const matchedUser =
-        payload.role
-          ? users.find((item) => item.role === payload.role)
-          : users.find((item) => item.email === payload.email);
+// `apiFetch` transparently retries a 401 through /auth/refresh (the httpOnly
+// cookie), so this doubles as both "who am I" and "silently restore session".
+const fetchSession = async (): Promise<Session> => {
+  const me = await apiFetch<MeResponse>("/auth/me");
+  return toSession(me);
+};
 
-      return toSession(matchedUser?.id ?? users[0].id);
-    }),
-  register: (payload: RegisterPayload) =>
-    withMockLatency(() => ({
-      user: {
-        id: `user-${Date.now()}`,
-        email: payload.email,
+export const authService = {
+  login: async (payload: LoginPayload) => {
+    const { accessToken } = await apiFetch<AccessTokenResponse>("/auth/login", {
+      method: "POST",
+      body: { email: payload.email, password: payload.password }
+    });
+    tokenStore.set(accessToken);
+    return fetchSession();
+  },
+  register: async (payload: RegisterPayload) => {
+    const { accessToken } = await apiFetch<AccessTokenResponse>("/auth/register", {
+      method: "POST",
+      body: {
         name: payload.name,
+        email: payload.email,
+        password: payload.password,
         role: payload.role
-      },
-      role: payload.role,
-      isAuthenticated: true
-    }) satisfies Session),
-  logout: () => withMockLatency(() => true),
-  getRoleSwitcherOptions: () =>
-    withMockLatency(() =>
-      users.map((user) => ({
-        label: `${user.role} demo`,
-        value: user.role
-      }))
-    )
+      }
+    });
+    tokenStore.set(accessToken);
+    return fetchSession();
+  },
+  logout: async () => {
+    try {
+      await apiFetch("/auth/logout", { method: "POST" });
+    } finally {
+      tokenStore.set(null);
+    }
+  },
+  /** Called once on app boot to redeem the httpOnly refresh cookie, if any. */
+  restoreSession: async (): Promise<Session> => {
+    try {
+      return await fetchSession();
+    } catch {
+      tokenStore.set(null);
+      return guestSession;
+    }
+  }
 };

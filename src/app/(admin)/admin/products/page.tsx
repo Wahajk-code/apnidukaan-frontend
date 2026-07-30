@@ -1,6 +1,4 @@
-import { ProductCard } from "@/components/marketplace/cards";
-import { Card } from "@/components/ui/primitives";
-import { products } from "@/mocks/data/products";
+import { Card, EmptyState } from "@/components/ui/primitives";
 
 export default function AdminProductsPage() {
   return (
@@ -10,11 +8,10 @@ export default function AdminProductsPage() {
         <h1 className="mt-3 text-4xl font-extrabold tracking-tight">A clearer view into every live listing.</h1>
       </Card>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
+      <EmptyState
+        description="Product-level moderation isn't part of the MVP — approve or suspend a whole store from Sellers instead."
+        title="Not available yet"
+      />
     </div>
   );
 }

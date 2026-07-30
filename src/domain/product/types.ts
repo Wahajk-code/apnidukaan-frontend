@@ -1,17 +1,26 @@
+export interface ProductImage {
+  id: string;
+  url: string;
+  order: number;
+  isPrimary: boolean;
+}
+
+export type ProductStatus = "draft" | "published";
+
 export interface Product {
   id: string;
-  slug: string;
   storeId: string;
-  title: string;
-  category: string;
+  categoryId: string | null;
+  name: string;
+  slug: string;
+  description: string | null;
   price: number;
-  originalPrice?: number;
-  description: string;
-  image: string;
-  gallery: string[];
-  badge?: string;
+  compareAtPrice: number | null;
+  sku: string | null;
   stock: number;
-  rating: number;
-  soldCount: number;
-  campusDelivery: boolean;
+  status: ProductStatus;
+  images: ProductImage[];
 }
+
+export const primaryImageUrl = (product: Pick<Product, "images">): string | undefined =>
+  product.images.find((image) => image.isPrimary)?.url ?? product.images[0]?.url;

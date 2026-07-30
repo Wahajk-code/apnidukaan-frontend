@@ -7,6 +7,7 @@ import Link from "next/link";
 import { AppIcon } from "@/components/layout/icon";
 import { APP_ROUTES } from "@/config/routes";
 import { useAuth } from "@/hooks/use-auth";
+import { ApiClientError } from "@/lib/api/http-error";
 
 const AuthShell = ({
   title,
@@ -16,6 +17,8 @@ const AuthShell = ({
   footerHref,
   footerLinkLabel,
   sellerToggle,
+  error,
+  isSubmitting,
   onSubmit,
   children
 }: {
@@ -26,6 +29,8 @@ const AuthShell = ({
   footerHref: string;
   footerLinkLabel: string;
   sellerToggle?: React.ReactNode;
+  error?: string | null;
+  isSubmitting?: boolean;
   onSubmit: () => void;
   children: React.ReactNode;
 }) => (
@@ -75,12 +80,14 @@ const AuthShell = ({
         <div className="space-y-6">
           {children}
           {sellerToggle}
+          {error ? <p className="text-sm font-medium text-red-600">{error}</p> : null}
           <button
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(135deg,#584db2_0%,#9e93fe_100%)] py-4 text-lg font-bold text-[#f5f0ff] shadow-xl shadow-[#584db2]/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(135deg,#584db2_0%,#9e93fe_100%)] py-4 text-lg font-bold text-[#f5f0ff] shadow-xl shadow-[#584db2]/20 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60"
+            disabled={isSubmitting}
             onClick={onSubmit}
             type="button"
           >
-            {submitLabel}
+            {isSubmitting ? "Please wait…" : submitLabel}
             <AppIcon name="arrow_forward" />
           </button>
         </div>
@@ -136,21 +143,30 @@ const AuthShell = ({
 
 export const LoginForm = () => {
   const { login } = useAuth();
-  const [role, setRole] = useState("buyer");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = () => {
+    setError(null);
+    setIsSubmitting(true);
+    void login({ email, password })
+      .catch((err: unknown) => {
+        setError(err instanceof ApiClientError ? err.message : "Something went wrong. Please try again.");
+      })
+      .finally(() => setIsSubmitting(false));
+  };
 
   return (
     <AuthShell
       description="Welcome back! Please enter your details."
+      error={error}
       footerHref={APP_ROUTES.register}
       footerLabel="Need a new account?"
       footerLinkLabel="Create one"
-      onSubmit={() =>
-        void login({
-          email: `${role}@apnidukaan.dev`,
-          password: "demo1234",
-          role: role as "buyer" | "seller" | "admin"
-        })
-      }
+      isSubmitting={isSubmitting}
+      onSubmit={handleSubmit}
       submitLabel="Get Started"
       title="Welcome Back"
     >
@@ -162,7 +178,13 @@ export const LoginForm = () => {
           <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#75777a] transition-colors group-focus-within:text-[#584db2]">
             <AppIcon name="alternate_email" />
           </span>
-          <input className="w-full rounded-lg bg-[#dadde1]/40 py-4 pl-12 pr-4 outline-none transition-all placeholder:text-[#abadb0] focus:bg-[#eff1f4] focus:ring-2 focus:ring-[#584db2]/20" defaultValue={`${role}@apnidukaan.dev`} id="login-email" placeholder="name@campus.edu" />
+          <input
+            className="w-full rounded-lg bg-[#dadde1]/40 py-4 pl-12 pr-4 outline-none transition-all placeholder:text-[#abadb0] focus:bg-[#eff1f4] focus:ring-2 focus:ring-[#584db2]/20"
+            id="login-email"
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="name@campus.edu"
+            value={email}
+          />
         </div>
       </div>
       <div className="space-y-2">
@@ -173,25 +195,15 @@ export const LoginForm = () => {
           <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#75777a] transition-colors group-focus-within:text-[#584db2]">
             <AppIcon name="lock" />
           </span>
-          <input className="w-full rounded-lg bg-[#dadde1]/40 py-4 pl-12 pr-4 outline-none transition-all placeholder:text-[#abadb0] focus:bg-[#eff1f4] focus:ring-2 focus:ring-[#584db2]/20" defaultValue="demo1234" id="login-password" placeholder="••••••••" type="password" />
+          <input
+            className="w-full rounded-lg bg-[#dadde1]/40 py-4 pl-12 pr-4 outline-none transition-all placeholder:text-[#abadb0] focus:bg-[#eff1f4] focus:ring-2 focus:ring-[#584db2]/20"
+            id="login-password"
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="••••••••"
+            type="password"
+            value={password}
+          />
         </div>
-      </div>
-      <div className="grid gap-3">
-        {[
-          { label: "Buyer", value: "buyer" },
-          { label: "Seller", value: "seller" },
-          { label: "Admin", value: "admin" }
-        ].map((option) => (
-          <label
-            className={`flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-sm ${
-              role === option.value ? "border-[#584db2] bg-[#584db2]/5" : "border-[#75777a]/20 bg-white"
-            }`}
-            key={option.value}
-          >
-            <input checked={role === option.value} className="h-4 w-4 text-[#584db2]" name="login-role" onChange={() => setRole(option.value)} type="radio" />
-            {option.label}
-          </label>
-        ))}
       </div>
     </AuthShell>
   );
@@ -199,22 +211,32 @@ export const LoginForm = () => {
 
 export const RegisterForm = () => {
   const { register } = useAuth();
-  const [role, setRole] = useState("buyer");
+  const [role, setRole] = useState<"buyer" | "seller">("buyer");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = () => {
+    setError(null);
+    setIsSubmitting(true);
+    void register({ name, email, password, role })
+      .catch((err: unknown) => {
+        setError(err instanceof ApiClientError ? err.message : "Something went wrong. Please try again.");
+      })
+      .finally(() => setIsSubmitting(false));
+  };
 
   return (
     <AuthShell
       description="Welcome back! Please enter your details."
+      error={error}
       footerHref={APP_ROUTES.login}
       footerLabel="Already have an account?"
       footerLinkLabel="Log in"
-      onSubmit={() =>
-        void register({
-          name: "New Seller",
-          email: "new@apnidukaan.dev",
-          password: "demo1234",
-          role: role as "buyer" | "seller"
-        })
-      }
+      isSubmitting={isSubmitting}
+      onSubmit={handleSubmit}
       sellerToggle={
         <div className="flex items-center justify-between rounded-lg border border-[#abadb0]/10 bg-[#eff1f4] p-5">
           <div className="flex items-center gap-3">
@@ -240,6 +262,23 @@ export const RegisterForm = () => {
       title="Create Account"
     >
       <div className="space-y-2">
+        <label className="ml-1 text-sm font-semibold tracking-wide text-[#595c5e]" htmlFor="register-name">
+          Full Name
+        </label>
+        <div className="group relative">
+          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#75777a] transition-colors group-focus-within:text-[#584db2]">
+            <AppIcon name="person" />
+          </span>
+          <input
+            className="w-full rounded-lg bg-[#dadde1]/40 py-4 pl-12 pr-4 outline-none transition-all placeholder:text-[#abadb0] focus:bg-[#eff1f4] focus:ring-2 focus:ring-[#584db2]/20"
+            id="register-name"
+            onChange={(event) => setName(event.target.value)}
+            placeholder="Your name"
+            value={name}
+          />
+        </div>
+      </div>
+      <div className="space-y-2">
         <label className="ml-1 text-sm font-semibold tracking-wide text-[#595c5e]" htmlFor="register-email">
           Campus Email
         </label>
@@ -247,7 +286,13 @@ export const RegisterForm = () => {
           <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#75777a] transition-colors group-focus-within:text-[#584db2]">
             <AppIcon name="alternate_email" />
           </span>
-          <input className="w-full rounded-lg bg-[#dadde1]/40 py-4 pl-12 pr-4 outline-none transition-all placeholder:text-[#abadb0] focus:bg-[#eff1f4] focus:ring-2 focus:ring-[#584db2]/20" defaultValue="new@apnidukaan.dev" id="register-email" placeholder="name@campus.edu" />
+          <input
+            className="w-full rounded-lg bg-[#dadde1]/40 py-4 pl-12 pr-4 outline-none transition-all placeholder:text-[#abadb0] focus:bg-[#eff1f4] focus:ring-2 focus:ring-[#584db2]/20"
+            id="register-email"
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="name@campus.edu"
+            value={email}
+          />
         </div>
       </div>
       <div className="space-y-2">
@@ -258,7 +303,14 @@ export const RegisterForm = () => {
           <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#75777a] transition-colors group-focus-within:text-[#584db2]">
             <AppIcon name="lock" />
           </span>
-          <input className="w-full rounded-lg bg-[#dadde1]/40 py-4 pl-12 pr-4 outline-none transition-all placeholder:text-[#abadb0] focus:bg-[#eff1f4] focus:ring-2 focus:ring-[#584db2]/20" defaultValue="demo1234" id="register-password" placeholder="••••••••" type="password" />
+          <input
+            className="w-full rounded-lg bg-[#dadde1]/40 py-4 pl-12 pr-4 outline-none transition-all placeholder:text-[#abadb0] focus:bg-[#eff1f4] focus:ring-2 focus:ring-[#584db2]/20"
+            id="register-password"
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="••••••••"
+            type="password"
+            value={password}
+          />
         </div>
       </div>
     </AuthShell>

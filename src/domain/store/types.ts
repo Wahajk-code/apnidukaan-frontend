@@ -1,23 +1,18 @@
-export interface StoreTheme {
-  template: "gallery" | "catalog" | "minimal" | "editorial" | "spotlight";
-  primaryColor: string;
-  header: string;
-  tagline: string;
-}
+import type { StoreLayoutConfig, StoreThemeConfig } from "@/domain/store/layout-types";
+
+export type StoreStatus = "pending" | "active" | "paused" | "suspended";
 
 export interface Store {
   id: string;
-  slug: string;
+  ownerUserId: string;
+  handle: string;
   name: string;
-  ownerName: string;
-  category: string;
-  description: string;
-  rating: number;
-  reviewCount: number;
-  coverImage: string;
-  avatar: string;
-  followers: number;
-  isProfessional: boolean;
-  status: "open" | "busy" | "closed";
-  theme: StoreTheme;
+  description: string | null;
+  status: StoreStatus;
+  shippingFee: number;
+  publishedAt: string | null;
+  layoutConfig: StoreLayoutConfig;
+  themeConfig: StoreThemeConfig;
 }
+
+export type { StoreLayoutConfig, StoreThemeConfig } from "@/domain/store/layout-types";

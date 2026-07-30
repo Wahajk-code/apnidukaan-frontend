@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { AppIcon } from "@/components/layout/icon";
 import { APP_ROUTES } from "@/config/routes";
+import { primaryImageUrl } from "@/domain/product/types";
 import { useCart } from "@/hooks/use-cart";
 import { formatCurrency } from "@/lib/utils/format-currency";
 
@@ -34,9 +35,6 @@ export default function CartPage() {
           </Link>
           <h1 className="font-headline text-xl font-bold tracking-tight">Apnidukaan</h1>
         </div>
-        <button className="rounded-full p-2 text-[#5e5680] transition-colors hover:bg-[#e6deff]/50" type="button">
-          <AppIcon name="search" />
-        </button>
       </header>
 
       <main className="mx-auto max-w-7xl px-6 pb-28 pt-24 md:px-8">
@@ -48,35 +46,45 @@ export default function CartPage() {
 
         <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
           <section className="space-y-4">
-            {cart.items.map((item) => (
-              <div className="flex items-center gap-4 rounded-[28px] bg-white p-5 shadow-[0_12px_30px_rgba(48,41,80,0.05)] md:gap-6 md:p-6" key={item.productId}>
-                <Image alt={item.product.title} className="h-24 w-24 rounded-[20px] object-cover md:h-28 md:w-28" height={112} src={item.product.image} width={112} />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-widest text-[#5e5680]">{item.product.category}</p>
-                      <h3 className="mt-2 text-xl font-bold">{item.product.title}</h3>
-                      <p className="mt-2 text-sm text-[#5e5680]">{item.product.badge ?? "Campus delivery ready"}</p>
+            {cart.items.map((item) => {
+              const image = primaryImageUrl(item.product);
+              return (
+                <div className="flex items-center gap-4 rounded-[28px] bg-white p-5 shadow-[0_12px_30px_rgba(48,41,80,0.05)] md:gap-6 md:p-6" key={item.productId}>
+                  {image ? (
+                    <Image alt={item.product.name} className="h-24 w-24 rounded-[20px] object-cover md:h-28 md:w-28" height={112} src={image} width={112} />
+                  ) : (
+                    <div className="h-24 w-24 rounded-[20px] bg-[#f4eeff] md:h-28 md:w-28" />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                      <div>
+                        <h3 className="text-xl font-bold">{item.product.name}</h3>
+                        <p className="mt-2 text-sm text-[#5e5680]">{item.product.stock} in stock</p>
+                      </div>
+                      <span className="text-xl font-extrabold text-[#4546d7]">{formatCurrency(item.product.price)}</span>
                     </div>
-                    <span className="text-xl font-extrabold text-[#4546d7]">{formatCurrency(item.product.price)}</span>
-                  </div>
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex items-center gap-3 rounded-xl bg-[#f4eeff] px-3 py-2">
-                      <button aria-label="Decrease quantity" onClick={() => updateItem(item.productId, Math.max(0, item.quantity - 1))} type="button">
-                        <AppIcon className="h-4 w-4" name="remove" />
-                      </button>
-                      <span className="w-8 text-center text-sm font-bold">{item.quantity}</span>
-                      <button aria-label="Increase quantity" onClick={() => updateItem(item.productId, item.quantity + 1)} type="button">
-                        <AppIcon className="h-4 w-4" name="add" />
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                      <div className="flex items-center gap-3 rounded-xl bg-[#f4eeff] px-3 py-2">
+                        <button aria-label="Decrease quantity" onClick={() => void updateItem(item.productId, item.quantity - 1)} type="button">
+                          <AppIcon className="h-4 w-4" name="remove" />
+                        </button>
+                        <span className="w-8 text-center text-sm font-bold">{item.quantity}</span>
+                        <button aria-label="Increase quantity" onClick={() => void updateItem(item.productId, item.quantity + 1)} type="button">
+                          <AppIcon className="h-4 w-4" name="add" />
+                        </button>
+                      </div>
+                      <button
+                        className="rounded-full border border-[#abadb0]/20 px-4 py-2 text-sm font-semibold text-[#5e5680] transition-colors hover:bg-[#eff1f4]"
+                        onClick={() => void updateItem(item.productId, 0)}
+                        type="button"
+                      >
+                        Remove
                       </button>
                     </div>
-                    <button className="rounded-full border border-[#abadb0]/20 px-4 py-2 text-sm font-semibold text-[#5e5680] transition-colors hover:bg-[#eff1f4]" onClick={() => updateItem(item.productId, 0)} type="button">
-                      Remove
-                    </button>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </section>
 
           <aside className="lg:sticky lg:top-24 lg:h-fit">
@@ -86,7 +94,7 @@ export default function CartPage() {
               <div className="mt-6 space-y-4">
                 {cart.items.map((item) => (
                   <div className="flex items-center justify-between rounded-2xl bg-[#f4eeff] px-4 py-3 text-sm" key={item.productId}>
-                    <span className="max-w-[12rem]">{item.product.title}</span>
+                    <span className="max-w-[12rem]">{item.product.name}</span>
                     <span className="font-semibold">{formatCurrency(item.product.price * item.quantity)}</span>
                   </div>
                 ))}
@@ -95,10 +103,6 @@ export default function CartPage() {
                 <div className="flex justify-between text-sm text-[#5e5680]">
                   <span>Subtotal</span>
                   <span>{formatCurrency(cart.subtotal)}</span>
-                </div>
-                <div className="flex justify-between text-sm text-[#5e5680]">
-                  <span>Delivery (Campus)</span>
-                  <span className="font-medium text-[#006384]">Free</span>
                 </div>
                 <div className="flex items-center justify-between border-t border-[#b1a7d6]/20 pt-3">
                   <span className="text-lg font-bold">Total</span>

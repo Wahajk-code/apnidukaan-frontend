@@ -1,16 +1,29 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 
 import { AppIcon } from "@/components/layout/icon";
-import { APP_ROUTES } from "@/config/routes";
 import type { Product } from "@/domain/product/types";
 import { useCart } from "@/hooks/use-cart";
+import { useToast } from "@/hooks/use-toast";
+import { ApiClientError } from "@/lib/api/http-error";
 
 export const ProductDetailActions = ({ product }: { product: Product }) => {
   const [quantity, setQuantity] = useState(1);
   const { addItem } = useCart();
+  const { pushToast } = useToast();
+
+  const handleAddToCart = () => {
+    void addItem(product.storeId, product, quantity)
+      .then(() => pushToast({ title: "Added to cart", description: `${quantity} × ${product.name}`, tone: "success" }))
+      .catch((err: unknown) => {
+        pushToast({
+          title: "Couldn't add to cart",
+          description: err instanceof ApiClientError ? err.message : "Please try again.",
+          tone: "destructive"
+        });
+      });
+  };
 
   return (
     <>
@@ -39,20 +52,14 @@ export const ProductDetailActions = ({ product }: { product: Product }) => {
       <footer className="fixed bottom-0 left-0 right-0 z-50 bg-[#faf4ff]/80 p-6 backdrop-blur-2xl">
         <div className="mx-auto flex max-w-md gap-4">
           <button
-            className="flex h-16 flex-1 items-center justify-center gap-3 rounded-full bg-gradient-to-br from-[#4546d7] to-[#9396ff] text-lg font-extrabold text-white shadow-[0_12px_32px_-4px_rgba(69,70,215,0.3)] transition-all active:scale-95"
-            onClick={() => addItem(product, quantity)}
+            className="flex h-16 flex-1 items-center justify-center gap-3 rounded-full bg-gradient-to-br from-[#4546d7] to-[#9396ff] text-lg font-extrabold text-white shadow-[0_12px_32px_-4px_rgba(69,70,215,0.3)] transition-all active:scale-95 disabled:opacity-60"
+            disabled={product.stock <= 0}
+            onClick={handleAddToCart}
             type="button"
           >
             <AppIcon className="h-5 w-5" name="shopping_cart" />
-            Add to Cart
+            {product.stock <= 0 ? "Out of stock" : "Add to Cart"}
           </button>
-          <Link
-            aria-label="Share product"
-            className="flex h-16 w-16 items-center justify-center rounded-full bg-[#e1d8ff] text-[#4546d7] transition-all active:scale-95"
-            href={`${APP_ROUTES.products}/${product.slug}`}
-          >
-            <AppIcon name="share" />
-          </Link>
         </div>
       </footer>
     </>
